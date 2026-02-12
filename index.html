@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Alignment: Affirmation Practice Wizard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #2b142d;
+      --bg-soft: #3b203f;
+      --text: #f6f0e8;
+      --accent: #f1c87a;
+      --accent-soft: #c39b4b;
+      --error: #ff7575;
+      --pill-mental: #6ca6ff;
+      --pill-emotional: #ff7f9f;
+      --pill-spiritual: #b58cff;
+      --pill-financial: #7fd8a0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #3f1f45 0, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 12px 40px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(25, 10, 28, 0.9);
+      border-radius: 18px;
+      padding: 24px 16px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(241, 200, 122, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (min-width: 720px) {
+      main { padding: 28px 32px 24px; }
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.5;
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .subtle {
+      color: rgba(246, 240, 232, 0.75);
+      font-size: 0.9rem;
+    }
+
+    .small { font-size: 0.85rem; }
+
+    .banner {
+      background: linear-gradient(120deg, #3d223f, #231024);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(241, 200, 122, 0.35);
+      margin-bottom: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .banner-icon { font-size: 1.4rem; }
+
+    .leaf-band {
+      border-radius: 999px;
+      padding: 4px 12px;
+      border: 1px solid rgba(127, 216, 160, 0.55);
+      color: #d8ffee;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .leaf-icon {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a9ffd0, #3b8f5a);
+    }
+
+    .brand-line {
+      font-size: 0.8rem;
+      color: rgba(246, 240, 232, 0.85);
+      margin-bottom: 4px;
+    }
+
+    .brand-line span {
+      opacity: 0.9;
+    }
+
+    .brand-partner {
+      font-size: 0.75rem;
+      color: rgba(246, 240, 232, 0.7);
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(246, 240, 232, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transition: width 0.3s ease-out;
+    }
+
+    .step-counter {
+      font-size: 0.9rem;
+      color: rgba(246, 240, 232, 0.8);
+    }
+
+    .steps-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-bottom: 14px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(246, 240, 232, 0.65);
+    }
+
+    .steps-labels span.current { color: var(--accent); }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .step.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: rgba(246, 240, 232, 0.88);
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(246, 240, 232, 0.25);
+      background: rgba(31, 16, 34, 0.95);
+      color: var(--text);
+      font: inherit;
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    textarea { min-height: 70px; }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(246, 240, 232, 0.5);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 4px 0 10px;
+    }
+
+    .pillar-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(246, 240, 232, 0.25);
+      padding: 8px 10px;
+      background: rgba(31, 16, 34, 0.9);
+      color: var(--text);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .pillar-btn span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .pillar-btn[data-pillar="mental"] span.dot { background: var(--pill-mental); }
+    .pillar-btn[data-pillar="emotional"] span.dot { background: var(--pill-emotional); }
+    .pillar-btn[data-pillar="spiritual"] span.dot { background: var(--pill-spiritual); }
+    .pillar-btn[data-pillar="financial"] span.dot { background: var(--pill-financial); }
+
+    .pillar-btn.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(241, 200, 122, 0.25), rgba(31, 16, 34, 0.98));
+      transform: translateY(-1px);
+    }
+
+    .buttons-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 18px;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #2d130e;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(246, 240, 232, 0.08);
+      color: var(--text);
+    }
+
+    .btn-secondary:active { transform: translateY(1px); }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: rgba(246, 240, 232, 0.7);
+      margin-top: 2px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(246, 240, 232, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .pill-tag span.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+    }
+
+    .breath-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(108, 166, 255, 0.15), rgba(59, 32, 63, 0.95));
+      border: 1px solid rgba(108, 166, 255, 0.4);
+      font-size: 0.88rem;
+    }
+
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+
+    .plan-table th,
+    .plan-table td {
+      border: 1px solid rgba(246, 240, 232, 0.18);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .plan-table th {
+      background: rgba(246, 240, 232, 0.08);
+      font-weight: 600;
+    }
+
+    .plan-table td { vertical-align: top; }
+
+    .badge-pillar {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(246, 240, 232, 0.07);
+    }
+
+    .badge-pillar[data-pill="mental"] {
+      border: 1px solid rgba(108, 166, 255, 0.7);
+    }
+    .badge-pillar[data-pill="emotional"] {
+      border: 1px solid rgba(255, 127, 159, 0.7);
+    }
+    .badge-pillar[data-pill="spiritual"] {
+      border: 1px solid rgba(181, 140, 255, 0.7);
+    }
+    .badge-pillar[data-pill="financial"] {
+      border: 1px solid rgba(127, 216, 160, 0.7);
+    }
+
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error.visible { display: block; }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: rgba(246, 240, 232, 0.7);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      main {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .banner,
+      .progress,
+      .steps-labels,
+      .buttons-row,
+      .export-row,
+      .leaf-band,
+      .brand-line,
+      .brand-partner {
+        display: none !important;
+      }
+      .step {
+        display: block !important;
+      }
+      #wizard > .step:not(#step-8) {
+        display: none !important;
+      }
+      #step-8 h2 {
+        color: #000 !important;
+      }
+      .plan-table th,
+      .plan-table td {
+        border-color: #222 !important;
+      }
+      .badge-pillar {
+        border-color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="leaf-band">
+      <span class="leaf-icon"></span>
+      Compass Alignment Practice
+    </div>
+
+    <div class="brand-line">
+      <strong>CRB Enterprizzez · Women 2 Women</strong> — navigating life when the inner compass feels off.
+    </div>
+    <div class="brand-partner">
+      in collaboration with <span>Rising Rose</span> for emotional–financial resilience.
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">🧭</div>
+      <div>
+        <h1>Affirmation Compass Wizard</h1>
+        <p class="subtle">
+          When the compass feels broken, this space helps you notice the tilt, name the storm,
+          and practice one grounded affirmation at a time.
+        </p>
+        <p class="small">
+          This tool supports the work in <em>The Broken Compass: Life Out of Alignment</em> by Cherriell Orius
+          and continues into <em>Then Life Tilted</em> by Catherine Burch. It is not a replacement for therapy
+          or crisis care. If you feel unsafe or overwhelmed, please reach out to your support team
+          or local crisis resources.
+        </p>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="step-counter" id="stepCounter">Step 1 of 8</div>
+    </div>
+
+    <div class="steps-labels" id="stepsLabels">
+      <span class="current">Welcome</span>
+      <span> · Pillar · Storm · Reframe · Affirm · Anchor · Action · Plan</span>
+    </div>
+
+    <div id="wizard">
+      <!-- STEP 1: Welcome -->
+      <section class="step active" id="step-1">
+        <h2>Welcome, pause here</h2>
+        <p>
+          You might be holding a lot together on the outside while feeling tilted on the inside.
+          For a few minutes, this space is just for you.
+        </p>
+        <p class="subtle">
+          We’ll focus on one compass pillar at a time—mental, emotional, spiritual, or financial—
+          so you can see clearly where you are, and choose one small way to realign.
+        </p>
+        <p class="hint">
+          In a live workshop, your facilitator may guide you step by step. Your answers stay on your device.
+        </p>
+        <div class="buttons-row">
+          <span></span>
+          <button class="btn btn-primary" onclick="nextStep()">I’m ready to begin</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Pillar selection -->
+      <section class="step" id="step-2">
+        <h2>Choose one compass pillar</h2>
+        <p>
+          Pick the area that feels most out of alignment right now. You can come back to explore
+          the others later.
+        </p>
+        <div class="field">
+          <label>Today I’m focusing on:</label>
+          <div class="pillars">
+            <button type="button" class="pillar-btn" data-pillar="mental" onclick="selectPillar('mental')">
+              <span class="dot"></span> Mental
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="emotional" onclick="selectPillar('emotional')">
+              <span class="dot"></span> Emotional
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="spiritual" onclick="selectPillar('spiritual')">
+              <span class="dot"></span> Spiritual
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="financial" onclick="selectPillar('financial')">
+              <span class="dot"></span> Financial
+            </button>
+          </div>
+          <div id="pillarError" class="error">Please choose a pillar to continue.</div>
+        </div>
+        <p class="hint">
+          Mental = thoughts and stories; Emotional = feelings and boundaries;
+          Spiritual = connection with God/meaning; Financial = money choices and tilt moments.
+        </p>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStepPillar()">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Name the storm -->
+      <section class="step" id="step-3">
+        <h2>Notice the storm</h2>
+        <div id="chosenPillarTag" class="pill-tag" style="display:none;">
+          <span class="dot"></span>
+          <span id="chosenPillarLabel"></span>
+        </div>
+        <p>
+          A broken compass moment can feel like constant mental noise, emotional overwhelm,
+          spiritual distance, or money decisions made from survival mode.
+        </p>
+        <div class="field">
+          <label>What is the thought or feeling that keeps looping here?</label>
+          <textarea id="negativeThought" placeholder="Example: I always mess things up; I should be further along; I don’t know what God wants from me; I’ll never get ahead financially."></textarea>
+        </div>
+        <div class="field">
+          <label>What usually triggers this?</label>
+          <textarea id="trigger" placeholder="Example: A conflict, an unexpected bill, silence from God, scrolling social media."></textarea>
+        </div>
+        <div class="field" id="moneyImpactField" style="display:none;">
+          <label>When this shows up, how does it influence your money choices?</label>
+          <textarea id="moneyImpact" placeholder="Example: I avoid looking at my accounts; I overspend; I hustle harder until I burn out."></textarea>
+          <p class="hint">
+            This is the emotional–financial inflection point where Rising Rose helps you pause, breathe, and choose differently.
+          </p>
+        </div>
+        <div id="stormError" class="error">Please add at least the looping thought to continue.</div>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStepStorm()">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Reframe -->
+      <section class="step" id="step-4">
+        <h2>Reframe the story</h2>
+        <p>
+          In broken‑compass seasons, the loudest story isn’t always the truest one.
+          You’re allowed to name what hurts and still speak to your resilience.
+        </p>
+        <div class="field">
+          <label>If this thought or feeling was trying to protect you, what might it be afraid of?</label>
+          <textarea id="protection" placeholder="Example: It’s trying to keep me from feeling rejected, ashamed, or blindsided again."></textarea>
+        </div>
+        <div class="field">
+          <label>What is a more accurate, compassionate way to describe what is really happening?</label>
+          <textarea id="reframe" placeholder="Example: I have made mistakes before, and I am also learning and changing how I respond."></textarea>
+        </div>
+        <p class="hint">
+          You can use stems like “Even though I feel ___, it might also be true that ___.”
+        </p>
+        <div id="reframeError" class="error">Please write at least a few words for the reframe.</div>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStepReframe()">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 5: Build the affirmation -->
+      <section class="step" id="step-5">
+        <h2>Shape today’s affirmation</h2>
+        <p>
+          An aligned affirmation doesn’t pretend the storm never happened. It reminds you
+          that you are more than the storm.
+        </p>
+        <div class="field">
+          <label>How believable does it feel to say “I am already…” about this new story?</label>
+          <select id="believability">
+            <option value="">Choose a number</option>
+            <option value="3">1‑3 (not believable)</option>
+            <option value="6">4‑6 (somewhat believable)</option>
+            <option value="8">7‑8 (mostly believable)</option>
+            <option value="10">9‑10 (very believable)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Which opener feels safest and most true today?</label>
+          <select id="opener">
+            <option value="">Choose an opener</option>
+            <option value="I am">I am…</option>
+            <option value="I am learning to">I am learning to…</option>
+            <option value="I am open to">I am open to…</option>
+          </select>
+          <p class="hint">
+            If this feels far away, “I am learning to…” or “I am open to…” can be gentler on your system.
+          </p>
+        </div>
+        <div class="field">
+          <label>Write your affirmation in your own words.</label>
+          <textarea id="affirmation" placeholder="Keep it short, clear, and about how you want to think, feel, or choose differently today."></textarea>
+          <p class="hint" id="affirmationHint"></p>
+        </div>
+        <div id="affirmationError" class="error">Please choose an opener and write your affirmation.</div>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStepAffirm()">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 6: Anchor with breath & imagery -->
+      <section class="step" id="step-6">
+        <h2>Anchor it in your body</h2>
+        <p>
+          Take a moment to connect your affirmation to your breath and imagination.
+          You can close your eyes if that feels safe.
+        </p>
+        <div class="breath-box">
+          <strong>3 breaths:</strong>
+          <p>
+            Inhale slowly through your nose for a count of 4. Exhale gently through your mouth for a count of 6.
+            Repeat three times. If you like, imagine a clear blue sky, endless and still.
+          </p>
+          <p>
+            Trauma tells you the storm is permanent. You are the sky; the storm is just passing through.
+          </p>
+        </div>
+        <p class="hint">
+          When you’re ready, you can move on. If you’re in a live workshop, your facilitator may pause here with you.
+        </p>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 7: Micro-action -->
+      <section class="step" id="step-7">
+        <h2>Choose one tiny action</h2>
+        <p>
+          This is where the compass begins to re‑align: one honest affirmation, one small action.
+        </p>
+        <div class="field">
+          <label>What is one tiny action you can take in the next 24 hours that matches this affirmation?</label>
+          <textarea id="microAction" placeholder="Example: write my affirmation where I’ll see it; say no to one thing that drains me; check one money number with compassion."></textarea>
+        </div>
+        <div class="field" id="emotionMoneyLink" style="display:none;">
+          <label>For financial moments: what feeling usually drives your money decisions here?</label>
+          <textarea id="emotionMoney" placeholder="Example: panic, shame, urgency, numbness."></textarea>
+          <p class="hint">
+            Your affirmation can be the pause between that feeling and the decision.
+          </p>
+        </div>
+        <div id="actionError" class="error">Please add at least one small action.</div>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStepAction()">See my 21‑day plan for this pillar</button>
+        </div>
+      </section>
+
+      <!-- STEP 8: 21-day plan & export (single pillar) -->
+      <section class="step" id="step-8">
+        <h2>Your 21‑day plan for this pillar</h2>
+        <p>
+          This plan stays focused on the pillar you just explored. You can repeat the wizard for the
+          other pillars when you’re ready.
+        </p>
+        <div id="planSummary"></div>
+
+        <div class="export-row">
+          <button class="btn btn-secondary btn-small" onclick="copyPlan()">Copy plan</button>
+          <button class="btn btn-secondary btn-small" onclick="downloadPlan()">Download as text</button>
+          <button class="btn btn-secondary btn-small" onclick="window.print()">Print</button>
+        </div>
+        <p id="copyMessage" class="hint" style="display:none;">Plan copied to clipboard.</p>
+
+        <div class="footer-note">
+          You might notice stories from this pillar echoing through the others. That’s where
+          <em>The Broken Compass: Life Out of Alignment</em> and <em>Then Life Tilted</em> meet you
+          in the messy middle—helping you name the misalignment, see your tilt, and rebuild from where you are.
+        </div>
+        <div class="footer-note">
+          When you’re ready, you can restart this wizard and choose a different pillar so your compass
+          can be gently recalibrated in all four directions.
+        </div>
+
+        <div class="buttons-row">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="restartWizard()">Restart with another pillar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const totalSteps = 8;
+    let currentStep = 1;
+    let data = {
+      pillar: null,
+      negativeThought: "",
+      trigger: "",
+      moneyImpact: "",
+      protection: "",
+      reframe: "",
+      believability: "",
+      opener: "",
+      affirmation: "",
+      microAction: "",
+      emotionMoney: ""
+    };
+
+    function updateProgress() {
+      const fill = document.getElementById("progressFill");
+      const counter = document.getElementById("stepCounter");
+      const labels = document.getElementById("stepsLabels");
+      const percent = (currentStep - 1) / (totalSteps - 1) * 100;
+      fill.style.width = percent + "%";
+      counter.textContent = "Step " + currentStep + " of " + totalSteps;
+
+      const stepNames = [
+        "Welcome", "Pillar", "Storm", "Reframe",
+        "Affirm", "Anchor", "Action", "Plan"
+      ];
+      labels.innerHTML = "<span class='current'>" +
+        stepNames[currentStep - 1] +
+        "</span><span> · " +
+        stepNames.slice(currentStep).join(" · ") +
+        "</span>";
+    }
+
+    function showStep(step) {
+      const steps = document.querySelectorAll(".step");
+      steps.forEach((s, i) => {
+        s.classList.toggle("active", i === step - 1);
+      });
+      currentStep = step;
+      updateProgress();
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        showStep(currentStep + 1);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        showStep(currentStep - 1);
+      }
+    }
+
+    function selectPillar(pillar) {
+      data.pillar = pillar;
+      document.querySelectorAll(".pillar-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pillar === pillar);
+      });
+      document.getElementById("pillarError").classList.remove("visible");
+    }
+
+    function nextStepPillar() {
+      if (!data.pillar) {
+        document.getElementById("pillarError").classList.add("visible");
+        return;
+      }
+      const tag = document.getElementById("chosenPillarTag");
+      const label = document.getElementById("chosenPillarLabel");
+      const dot = tag.querySelector(".dot");
+
+      let text = "";
+      let color = "";
+      if (data.pillar === "mental") {
+        text = "Mental pillar";
+        color = getComputedStyle(document.documentElement).getPropertyValue("--pill-mental");
+      } else if (data.pillar === "emotional") {
+        text = "Emotional pillar";
+        color = getComputedStyle(document.documentElement).getPropertyValue("--pill-emotional");
+      } else if (data.pillar === "spiritual") {
+        text = "Spiritual pillar";
+        color = getComputedStyle(document.documentElement).getPropertyValue("--pill-spiritual");
+      } else if (data.pillar === "financial") {
+        text = "Financial pillar";
+        color = getComputedStyle(document.documentElement).getPropertyValue("--pill-financial");
+      }
+
+      tag.style.display = "inline-flex";
+      label.textContent = text;
+      dot.style.background = color;
+
+      const moneyField = document.getElementById("moneyImpactField");
+      const emotionMoneyLink = document.getElementById("emotionMoneyLink");
+      if (data.pillar === "financial") {
+        moneyField.style.display = "block";
+        emotionMoneyLink.style.display = "block";
+      } else {
+        moneyField.style.display = "none";
+        emotionMoneyLink.style.display = "none";
+      }
+
+      showStep(3);
+    }
+
+    function nextStepStorm() {
+      const thought = document.getElementById("negativeThought").value.trim();
+      const trigger = document.getElementById("trigger").value.trim();
+      const moneyImpact = document.getElementById("moneyImpact").value.trim();
+
+      if (!thought) {
+        document.getElementById("stormError").classList.add("visible");
+        return;
+      }
+      document.getElementById("stormError").classList.remove("visible");
+
+      data.negativeThought = thought;
+      data.trigger = trigger;
+      data.moneyImpact = moneyImpact;
+
+      showStep(4);
+    }
+
+    function nextStepReframe() {
+      const protection = document.getElementById("protection").value.trim();
+      const reframe = document.getElementById("reframe").value.trim();
+
+      if (!reframe) {
+        document.getElementById("reframeError").classList.add("visible");
+        return;
+      }
+      document.getElementById("reframeError").classList.remove("visible");
+
+      data.protection = protection;
+      data.reframe = reframe;
+
+      const hint = document.getElementById("affirmationHint");
+      let pillarExample = "";
+      if (data.pillar === "mental") {
+        pillarExample = "I am learning to notice my thoughts as weather, not facts.";
+      } else if (data.pillar === "emotional") {
+        pillarExample = "I am allowed to say no to what weighs me down.";
+      } else if (data.pillar === "spiritual") {
+        pillarExample = "I am open to being guided, even when I feel unsure.";
+      } else if (data.pillar === "financial") {
+        pillarExample = "I am learning to pause before I decide with my money.";
+      }
+      hint.textContent = "Example for this pillar: " + pillarExample;
+
+      showStep(5);
+    }
+
+    function nextStepAffirm() {
+      const believability = document.getElementById("believability").value;
+      const opener = document.getElementById("opener").value;
+      const affirmationText = document.getElementById("affirmation").value.trim();
+
+      if (!opener || !affirmationText) {
+        document.getElementById("affirmationError").classList.add("visible");
+        return;
+      }
+      document.getElementById("affirmationError").classList.remove("visible");
+
+      let finalAffirmation = affirmationText;
+      if (!affirmationText.startsWith(opener)) {
+        finalAffirmation = opener + " " + affirmationText;
+      }
+
+      data.believability = believability;
+      data.opener = opener;
+      data.affirmation = finalAffirmation;
+
+      showStep(6);
+    }
+
+    function nextStepAction() {
+      const micro = document.getElementById("microAction").value.trim();
+      const emotionMoney = document.getElementById("emotionMoney").value.trim();
+
+      if (!micro) {
+        document.getElementById("actionError").classList.add("visible");
+        return;
+      }
+      document.getElementById("actionError").classList.remove("visible");
+
+      data.microAction = micro;
+      data.emotionMoney = emotionMoney;
+
+      buildPlanSinglePillar();
+      showStep(8);
+    }
+
+    function buildPlanSinglePillar() {
+      const summaryDiv = document.getElementById("planSummary");
+      const pillar = data.pillar || "mental";
+
+      const baseAffirmation = data.affirmation || "";
+      const baseAction = data.microAction || "";
+
+      const defaultAffirmations = {
+        mental: "I am learning to notice and name my thoughts with compassion.",
+        emotional: "I am allowed to feel what I feel without apology.",
+        spiritual: "I am open to being gently guided, even when I cannot see the whole path.",
+        financial: "I am learning to pause, breathe, and choose my money moves on purpose."
+      };
+
+      const affirmation = baseAffirmation || defaultAffirmations[pillar];
+
+      const defaultActions = {
+        mental: "Write this affirmation somewhere you will see it each day.",
+        emotional: "Say no to one thing that drains you today.",
+        spiritual: "Spend three quiet minutes repeating your affirmation.",
+        financial: "Check one money number (balance, bill, invoice) with compassion, not judgment."
+      };
+
+      const action = baseAction || defaultActions[pillar];
+
+      const days = [];
+      for (let i = 1; i <= 21; i++) {
+        days.push({
+          day: i,
+          pillar: pillar,
+          affirmation: affirmation,
+          action: action
+        });
+      }
+
+      let html = "<table class='plan-table'><thead><tr><th>Day</th><th>Pillar</th><th>Affirmation</th><th>Tiny action</th></tr></thead><tbody>";
+      days.forEach(d => {
+        html += "<tr>";
+        html += "<td>" + d.day + "</td>";
+        html += "<td><span class='badge-pillar' data-pill='" + d.pillar + "'>" + d.pillar + "</span></td>";
+        html += "<td>" + d.affirmation + "</td>";
+        html += "<td>" + d.action + "</td>";
+        html += "</tr>";
+      });
+      html += "</tbody></table>";
+
+      const reflectionPieces = [];
+      if (data.negativeThought) {
+        reflectionPieces.push("Looping thought/feeling: " + data.negativeThought);
+      }
+      if (data.trigger) {
+        reflectionPieces.push("Common trigger: " + data.trigger);
+      }
+      if (data.moneyImpact && pillar === "financial") {
+        reflectionPieces.push("Money impact: " + data.moneyImpact);
+      }
+      if (data.reframe) {
+        reflectionPieces.push("Reframed story: " + data.reframe);
+      }
+      if (data.emotionMoney && pillar === "financial") {
+        reflectionPieces.push("Feeling that often drives money choices: " + data.emotionMoney);
+      }
+
+      const reflectionText = reflectionPieces.length
+        ? "<p class='hint'><strong>Reflection notes for this pillar:</strong><br>" +
+          reflectionPieces.join("<br>") +
+          "</p>"
+        : "";
+
+      summaryDiv.innerHTML = reflectionText + html;
+      window._planText = makePlanTextSinglePillar(days, reflectionPieces, pillar);
+    }
+
+    function makePlanTextSinglePillar(days, reflectionPieces, pillar) {
+      let text = "21-Day Affirmation Plan (" + pillar + " pillar)\n\n";
+      if (reflectionPieces && reflectionPieces.length) {
+        text += "Reflection notes:\n";
+        reflectionPieces.forEach(line => {
+          text += "- " + line + "\n";
+        });
+        text += "\n";
+      }
+      days.forEach(d => {
+        text += "Day " + d.day + " (" + d.pillar + "):\n";
+        text += "  Affirmation: " + d.affirmation + "\n";
+        text += "  Tiny action: " + d.action + "\n\n";
+      });
+      text += "You can bring this plan into therapy or coaching and adjust it as you learn what supports you.";
+      return text;
+    }
+
+    function copyPlan() {
+      if (!window._planText) return;
+      navigator.clipboard.writeText(window._planText).then(() => {
+        const msg = document.getElementById("copyMessage");
+        msg.style.display = "block";
+        setTimeout(() => {
+          msg.style.display = "none";
+        }, 2500);
+      });
+    }
+
+    function downloadPlan() {
+      if (!window._planText) return;
+      const blob = new Blob([window._planText], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.download = "affirmation-plan-" + (data.pillar || "pillar") + ".txt";
+      a.href = URL.createObjectURL(blob);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function restartWizard() {
+      data = {
+        pillar: null,
+        negativeThought: "",
+        trigger: "",
+        moneyImpact: "",
+        protection: "",
+        reframe: "",
+        believability: "",
+        opener: "",
+        affirmation: "",
+        microAction: "",
+        emotionMoney: ""
+      };
+      document.querySelectorAll("textarea, input[type='text']").forEach(el => {
+        el.value = "";
+      });
+      document.getElementById("believability").value = "";
+      document.getElementById("opener").value = "";
+      document.querySelectorAll(".pillar-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".error").forEach(e => e.classList.remove("visible"));
+      document.getElementById("chosenPillarTag").style.display = "none";
+      document.getElementById("moneyImpactField").style.display = "none";
+      document.getElementById("emotionMoneyLink").style.display = "none";
+      document.getElementById("copyMessage").style.display = "none";
+      showStep(1);
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>
